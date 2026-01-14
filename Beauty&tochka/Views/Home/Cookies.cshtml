@@ -1,0 +1,115 @@
+﻿@model List<Beauty_tochka.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Ваши записи";
+}
+
+<style>
+    .carousel-card {
+        width: 100%;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease-in-out;
+        background-color: #F8F5F0;
+        color: #000;
+        height: 100%;
+    }
+
+        .carousel-card:hover {
+            background-color: #693027;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+    .record-title {
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .record-item {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="container my-5">
+    <h2 class="text-center mb-5" style="color:#54140A; font-weight:600;">
+        Ваши записи
+    </h2>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <h3 class="text-center mb-4" style="color:#54140A; font-weight:600;">
+            Демонстрация записи через сессию
+        </h3>
+        <div class="row g-4 justify-content-center">
+            @foreach (var appointment in Model)
+            {
+                <div class="col-md-6 col-lg-6">
+                    <div class="carousel-card">
+                        <h4 class="record-title">Запись клиента</h4>
+
+                        <div class="record-item">
+                            <strong>Имя:</strong> @appointment.Name
+                        </div>
+
+                        <div class="record-item">
+                            <strong>Телефон:</strong> @appointment.Phone
+                        </div>
+
+                        <div class="record-item">
+                            <strong>Услуга:</strong> @appointment.Service
+                        </div>
+
+                        <div class="record-item">
+                            <strong>Мастер:</strong> @appointment.Master
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-center fs-5">
+            У вас пока нет записей 
+        </p>
+    }
+    @if (!string.IsNullOrEmpty(ViewBag.CookieService))
+    {
+        <h3 class="text-center mt-5 mb-4" style="color:#54140A; font-weight:600;">
+            Демонстрация записи через cookies
+        </h3>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="carousel-card">
+                    <h4 class="record-title">Запись клиента</h4>
+
+                    <div class="record-item">
+                        <strong>Имя:</strong> @ViewBag.CookieUserName
+                    </div>
+
+                    <div class="record-item">
+                        <strong>Телефон:</strong> @ViewBag.CookiePhone
+                    </div>
+
+                    <div class="record-item">
+                        <strong>Услуга:</strong> @ViewBag.CookieService
+                    </div>
+
+                    <div class="record-item">
+                        <strong>Мастер:</strong> @ViewBag.CookieMaster
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="text-center fs-5">
+            У вас пока нет записей
+        </p>
+    }
+</div>

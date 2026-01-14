@@ -1,0 +1,208 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+
+    <!-- Главный баннер с фоном -->
+    <div class="main-banner text-center p-5 mx-auto" style="
+        max-width: 1300px;
+        border-radius: 20px;
+        box-shadow: 0 1px 10px rgba(0,0,0,0.1);
+        background-color: #F8F5F0;
+    ">
+
+        <h1 class="display-1 mb-3" style="color:#54140A; font-weight:600;">
+            Салон красоты Beauty&tochka
+        </h1>
+
+        <p class="display-6 mb-3" style="color:#2F1C1B; font-weight:500;">
+            Красота, уход и уверенность в себе каждый день
+        </p>
+
+        <p class="display-8 mb-5" style="color:#2F1C1B; font-weight:500;">
+            Салон красоты премиум-класса. Мы предлагаем широкий спектр услуг для вашей красоты и ухода за собой
+        </p>
+
+    </div>
+
+    <!-- Почему мы -->
+    <div class="my-5">
+        <p class="display-4 mb-4" id="why-us" style="color:#54140A; max-width:900px; margin:auto; font-weight:600;">
+            Почему выбирают нас?
+        </p>
+        <div id="whyCarousel" class="carousel slide mt-4" data-bs-ride="carousel">
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+                    <div class="card carousel-card mx-auto">
+                        <div class="card-body">
+                            <h5>Профессиональные мастера</h5>
+                            <p>Наши специалисты имеют большой опыт и регулярно проходят обучение</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="card carousel-card mx-auto">
+                        <div class="card-body">
+                            <h5>Качественные материалы</h5>
+                            <p>Мы используем только профессиональные и безопасные средства</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="card carousel-card mx-auto">
+                        <div class="card-body">
+                            <h5>Комфортная атмосфера</h5>
+                            <p>Уютный интерьер, чистота и забота о каждом клиенте</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev custom-carousel-btn" type="button" data-bs-target="#whyCarousel" data-bs-slide="prev">
+                <span class="custom-arrow">&lt;</span>
+            </button>
+
+            <button class="carousel-control-next custom-carousel-btn" type="button" data-bs-target="#whyCarousel" data-bs-slide="next">
+                <span class="custom-arrow">&gt;</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Отзывы -->
+    <div class="my-5">
+        <p class="display-4 mb-3" id="reviews" style="color:#54140A; max-width:900px; margin:auto; font-weight:600;">
+            Отзывы наших клиентов
+        </p>
+        <p class="card-text">Здесь будут отзывы наших довольных клиентов</p>
+    </div>
+
+    <!-- Якорь для ссылки -->
+    <a id="recordForm"></a>
+
+    <!-- Форма записи -->
+    <form asp-controller="Home"
+          asp-action="CreateRecord"
+          method="post"
+          class="mx-auto p-4 mb-5"
+          style="max-width:60%; background-color:#2F1C1B; border-radius:30px; box-shadow: 0 1px 15px rgba(0,0,0,0.1);">
+
+        <p class="display-4 mb-4" style="color:white; font-weight:500;">
+            Запишитесь к нам на услугу
+        </p>
+
+        <div class="form-group mb-4">
+            <input class="form-control"
+                   name="UserName"
+                   placeholder="Введите имя"
+                   required
+                   style="padding:12px 20px; font-size:18px; border-radius:20px;" />
+        </div>
+
+        <div class="form-group mb-4">
+            <input class="form-control"
+                   name="Phone"
+                   placeholder="Введите номер телефона"
+                   required
+                   style="padding:12px 20px; font-size:18px; border-radius:20px;" />
+        </div>
+
+        <div class="form-group mb-4">
+            <select class="form-control"
+                    name="Service"
+                    required
+                    style="padding:12px 20px; font-size:18px; border-radius:20px;">
+                <option disabled selected>Выберите услугу</option>
+                <option>Маникюр</option>
+                <option>Педикюр</option>
+                <option>Стрижка</option>
+                <option>Окрашивание волос</option>
+                <option>Ресницы</option>
+                <option>Брови</option>
+                <option>Депиляция</option>
+                <option>Косметология</option>
+            </select>
+        </div>
+
+        <div class="form-group mb-4">
+            <select class="form-control"
+                    name="Master"
+                    required
+                    style="padding:12px 20px; font-size:18px; border-radius:20px;">
+                <option disabled selected>Выберите мастера</option>
+                <option>Анна</option>
+                <option>Мария</option>
+                <option>Екатерина</option>
+                <option>Ольга</option>
+                <option>Кристиночка</option>
+                <option>Дарья</option>
+            </select>
+        </div>
+
+        <button type="submit"
+                class="btn w-100 footer-btn">
+            Записаться
+        </button>
+    </form>
+
+
+    <!-- Модальное окно -->
+    <div class="modal fade" id="thanksModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Спасибо за запись 💖</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Мы получили вашу заявку.<br />
+                    Наш администратор свяжется с вами для подтверждения записи.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn"
+                            style="background-color:#808080; color:#FFFBF3;"
+                            data-bs-dismiss="modal">
+                        Хорошо
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("recordForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        // собираем данные
+        const data = {
+            UserName: document.getElementById("UserName").value,
+            Phone: document.getElementById("Phone").value,
+            Service: document.getElementById("Service").value,
+            Master: document.getElementById("Master").value
+        };
+
+        // отправка на сервер через fetch POST
+        const response = await fetch('@Url.Action("CreateRecord", "Home")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            // очищаем форму
+            this.reset();
+
+            // показываем модальное окно
+            const modal = new bootstrap.Modal(document.getElementById('thanksModal'));
+            modal.show();
+        } else {
+            alert("Ошибка при записи. Попробуйте еще раз.");
+        }
+    });
+</script>

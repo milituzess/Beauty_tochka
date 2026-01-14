@@ -1,0 +1,52 @@
+﻿@model List<Beauty_tochka.Models.ServiceOption>
+
+@{
+    ViewData["Title"] = ViewData["ServiceName"];
+}
+
+<h1 class="text-center my-5" style="color:#54140A; font-weight:600;">
+    Полный список вариантов для услуги: <strong>@ViewData["ServiceName"]</strong>
+</h1>
+
+<div class="container mt-4">
+    <div class="row g-4">
+        @foreach (var option in Model)
+        {
+            <div class="col-md-4">
+                <div class="carousel-card h-100 text-center mx-auto">
+                    <h5 style="font-weight:600; font-size:1.5rem;">@option.Name</h5>
+                    <p>@option.Description</p>
+                    <p><strong>Время:</strong> @option.Duration</p>
+                    <p><strong>Стоимость:</strong> @option.Price</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .carousel-card {
+        max-width: 800px;
+        border-radius: 20px;
+        padding: 40px 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* легкая тень */
+        transition: all 0.3s ease-in-out;
+        background-color: #F8F5F0; /* светлый фон */
+        color: #000; /* текст черный */
+        cursor: pointer;
+    }
+
+        .carousel-card:hover {
+            background-color: #693027; /* темный при наведении */
+            color: #fff; /* текст белый */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* более заметная тень */
+        }
+
+        .carousel-card h5 {
+            margin-bottom: 15px;
+        }
+
+        .carousel-card p {
+            margin-bottom: 10px;
+        }
+</style>
